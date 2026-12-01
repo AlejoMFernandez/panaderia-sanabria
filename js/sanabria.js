@@ -303,7 +303,7 @@ async function arrancarKit() {
   let kit;
   await new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
   try {
-    const { initKit } = await import('../kit/kit.js?v=1');
+    const { initKit } = await import('../kit/kit.js?v=2');
     kit = await initKit({
       config: 'cliente.json',
       carrito: { fab: false, label: 'Tu paquete' },
