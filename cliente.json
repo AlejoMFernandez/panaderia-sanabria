@@ -1,0 +1,410 @@
+{
+ "$schema": "./kit/cliente.schema.json",
+ "id": "panaderia-sanabria",
+ "nombre": "Panadería Sanabria",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491100000000",
+ "instagram": "sanabria_confiteria",
+ "prefijoPedido": "SA",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo-choco.svg",
+  "logoPanel": "img/logo-blanco.svg",
+  "logoClaro": "img/logo-blanco.svg",
+  "isotipo": "img/sello.svg",
+  "colores": {
+   "fondo": "#F3ECE2",
+   "superficie": "#FFFDF9",
+   "texto": "#4A2C20",
+   "primario": "#B32E54",
+   "acento": "#1E4E5E",
+   "borde": "#E2D5C2"
+  },
+  "fuentes": {
+   "titulos": "'Gloock', Georgia, serif",
+   "texto": "'Albert Sans', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [],
+  "mar": [
+   [
+    "07:30",
+    "21:00"
+   ]
+  ],
+  "mie": [
+   [
+    "07:30",
+    "21:00"
+   ]
+  ],
+  "jue": [
+   [
+    "07:30",
+    "21:00"
+   ]
+  ],
+  "vie": [
+   [
+    "07:30",
+    "21:00"
+   ]
+  ],
+  "sab": [
+   [
+    "07:30",
+    "21:00"
+   ]
+  ],
+  "dom": [
+   [
+    "07:30",
+    "20:00"
+   ]
+  ]
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "sinPrecio": "a_confirmar",
+  "encargo": {
+   "anticipacionHoras": 12,
+   "diasAdelante": 14,
+   "franjas": [
+    {
+     "id": "manana",
+     "nombre": "Mañana",
+     "desde": "07:30",
+     "hasta": "12:00"
+    },
+    {
+     "id": "tarde",
+     "nombre": "Tarde",
+     "desde": "16:00",
+     "hasta": "20:30"
+    }
+   ]
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "facturas",
+    "nombre": "Facturas"
+   },
+   {
+    "id": "tortas",
+    "nombre": "Tortas",
+    "anticipacionHoras": 48,
+    "sena": 0.5
+   },
+   {
+    "id": "budines",
+    "nombre": "Budines"
+   },
+   {
+    "id": "pan",
+    "nombre": "Pan"
+   },
+   {
+    "id": "salados",
+    "nombre": "Salados"
+   },
+   {
+    "id": "dulces",
+    "nombre": "Masitas y bombones"
+   }
+  ],
+  "productos": [
+   {
+    "id": "docena",
+    "categoria": "facturas",
+    "nombre": "Docena surtida",
+    "descripcion": "Las facturas que elijas, atadas en paquete.",
+    "precio": null,
+    "etiquetas": [
+     "casa"
+    ],
+    "foto": "img/d-docena-640.webp"
+   },
+   {
+    "id": "media-docena",
+    "categoria": "facturas",
+    "nombre": "Media docena surtida",
+    "descripcion": "Seis facturas a elección.",
+    "precio": null,
+    "foto": "img/d-docena-640.webp"
+   },
+   {
+    "id": "medialuna",
+    "categoria": "facturas",
+    "nombre": "Medialuna de manteca",
+    "descripcion": "Por unidad. Foto a sumar.",
+    "precio": null
+   },
+   {
+    "id": "donachoco",
+    "categoria": "facturas",
+    "nombre": "Dona de chocolate",
+    "descripcion": "Con baño y hilos de chocolate.",
+    "precio": null,
+    "foto": "img/f-donachoco-640.webp"
+   },
+   {
+    "id": "donaazucar",
+    "categoria": "facturas",
+    "nombre": "Dona azucarada",
+    "descripcion": "Frita, pasada por azúcar.",
+    "precio": null,
+    "foto": "img/f-donaazucar-640.webp"
+   },
+   {
+    "id": "palmera",
+    "categoria": "facturas",
+    "nombre": "Palmerita",
+    "descripcion": "Hojaldre caramelizado.",
+    "precio": null,
+    "foto": "img/f-palmera-640.webp"
+   },
+   {
+    "id": "bola",
+    "categoria": "facturas",
+    "nombre": "Bola de fraile",
+    "descripcion": "Rellena y con azúcar impalpable.",
+    "precio": null,
+    "foto": "img/f-bola-640.webp"
+   },
+   {
+    "id": "hojaldre",
+    "categoria": "facturas",
+    "nombre": "Flor de hojaldre",
+    "descripcion": "Hojaldre en capas, horneado.",
+    "precio": null,
+    "foto": "img/f-hojaldre-640.webp"
+   },
+   {
+    "id": "trenza",
+    "categoria": "facturas",
+    "nombre": "Trenza con chocolate",
+    "descripcion": "Hojaldre trenzado con chocolate.",
+    "precio": null,
+    "foto": "img/f-trenza-640.webp"
+   },
+   {
+    "id": "redvelvet",
+    "categoria": "tortas",
+    "nombre": "Red velvet",
+    "descripcion": "Bizcocho rojo, crema batida y frutillas.",
+    "precio": null,
+    "foto": "img/t-redvelvet-640.webp"
+   },
+   {
+    "id": "frutillas",
+    "categoria": "tortas",
+    "nombre": "Chocolate y frutillas",
+    "descripcion": "Crema de chocolate, frutillas y macaron.",
+    "precio": null,
+    "foto": "img/t-frutillas-640.webp"
+   },
+   {
+    "id": "selva",
+    "categoria": "tortas",
+    "nombre": "Selva negra",
+    "descripcion": "Chocolate, crema y cerezas.",
+    "precio": null,
+    "foto": "img/t-selva-640.webp"
+   },
+   {
+    "id": "tiramisu",
+    "categoria": "tortas",
+    "nombre": "Tiramisú",
+    "descripcion": "Crema, bizcocho con café y cacao.",
+    "precio": null,
+    "foto": "img/t-tiramisu-640.webp"
+   },
+   {
+    "id": "blanca",
+    "categoria": "tortas",
+    "nombre": "Bombón blanco",
+    "descripcion": "Cubierta de chocolate blanco.",
+    "precio": null,
+    "foto": "img/t-blanca-640.webp"
+   },
+   {
+    "id": "tresleches",
+    "categoria": "tortas",
+    "nombre": "Tres leches",
+    "descripcion": "Bizcocho húmedo con merengue.",
+    "precio": null,
+    "foto": "img/t-tresleches-640.webp"
+   },
+   {
+    "id": "sopainglesa",
+    "categoria": "tortas",
+    "nombre": "Sopa inglesa",
+    "descripcion": "Bizcochuelo, crema y duraznos.",
+    "precio": null,
+    "foto": "img/t-sopainglesa-640.webp"
+   },
+   {
+    "id": "pastafrola",
+    "categoria": "tortas",
+    "nombre": "Tarta de frutos rojos",
+    "descripcion": "Masa sablé, crema y frutos rojos.",
+    "precio": null,
+    "foto": "img/t-pastafrola-640.webp"
+   },
+   {
+    "id": "cupcakes",
+    "categoria": "tortas",
+    "nombre": "Cupcakes con flores",
+    "descripcion": "De chocolate con merengue, por docena.",
+    "precio": null,
+    "foto": "img/t-cupcakes-640.webp"
+   },
+   {
+    "id": "b-carrot",
+    "categoria": "budines",
+    "nombre": "Budín carrot cake",
+    "descripcion": "Con frosting de queso crema.",
+    "precio": null,
+    "foto": "img/b-carrot-640.webp"
+   },
+   {
+    "id": "b-frutos",
+    "categoria": "budines",
+    "nombre": "Budín de frutos secos",
+    "descripcion": "Almendras, nueces y maní.",
+    "precio": null,
+    "foto": "img/b-frutos-640.webp"
+   },
+   {
+    "id": "b-oreo",
+    "categoria": "budines",
+    "nombre": "Budín Oreo",
+    "descripcion": "Baño blanco y galletitas.",
+    "precio": null,
+    "foto": "img/b-oreo-640.webp"
+   },
+   {
+    "id": "b-choco",
+    "categoria": "budines",
+    "nombre": "Budín de chocolate",
+    "descripcion": "Con hilos de chocolate.",
+    "precio": null,
+    "foto": "img/b-choco-640.webp"
+   },
+   {
+    "id": "pancitos",
+    "categoria": "pan",
+    "nombre": "Pancitos de leche",
+    "descripcion": "Por docena.",
+    "precio": null,
+    "foto": "img/p-pancitos-640.webp"
+   },
+   {
+    "id": "multisemilla",
+    "categoria": "pan",
+    "nombre": "Pan multisemillas",
+    "descripcion": "Integral, con semillas.",
+    "precio": null,
+    "foto": "img/p-multisemilla-640.webp"
+   },
+   {
+    "id": "campo",
+    "categoria": "pan",
+    "nombre": "Pan de campo",
+    "descripcion": "Corteza dorada, miga aireada.",
+    "precio": null,
+    "foto": "img/p-campo-640.webp"
+   },
+   {
+    "id": "chipa",
+    "categoria": "pan",
+    "nombre": "Chipá",
+    "descripcion": "Por cuarto kilo.",
+    "precio": null,
+    "foto": "img/p-chipa-640.webp"
+   },
+   {
+    "id": "crudo",
+    "categoria": "salados",
+    "nombre": "Sándwich de crudo",
+    "descripcion": "Jamón crudo y tomate.",
+    "precio": null,
+    "foto": "img/s-crudo-640.webp"
+   },
+   {
+    "id": "caprese",
+    "categoria": "salados",
+    "nombre": "Sándwich caprese",
+    "descripcion": "Tomate, rúcula y queso.",
+    "precio": null,
+    "foto": "img/s-caprese-640.webp"
+   },
+   {
+    "id": "focaccia",
+    "categoria": "salados",
+    "nombre": "Prepizza con hierbas",
+    "descripcion": "Salsa, verdes y semillas.",
+    "precio": null,
+    "foto": "img/s-focaccia-640.webp"
+   },
+   {
+    "id": "masitas",
+    "categoria": "dulces",
+    "nombre": "Masitas secas",
+    "descripcion": "Por cuarto kilo.",
+    "precio": null,
+    "foto": "img/d-masitas-640.webp"
+   },
+   {
+    "id": "bombones",
+    "categoria": "dulces",
+    "nombre": "Bombones",
+    "descripcion": "Rellenos, por caja.",
+    "precio": null,
+    "foto": "img/d-bombones-640.webp"
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu paquete",
+  "verPedido": "Ver el paquete",
+  "carritoVacio": "Todavía no hay nada en el paquete.",
+  "carritoVacioSub": "Sumá algo de la vitrina o de la carta y aparece acá.",
+  "enviarPedido": "Atar el paquete",
+  "agregar": "Sumar al paquete"
+ }
+}
