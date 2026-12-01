@@ -62,7 +62,11 @@ function menu() {
   const abrir = si => { m.classList.toggle('abierto', si); m.setAttribute('aria-hidden', !si); btn.setAttribute('aria-expanded', si); bloquear(si); if (si) $('.menu__cerrar', m).focus(); else btn.focus({ preventScroll: true }); };
   btn.addEventListener('click', () => abrir(!m.classList.contains('abierto')));
   $('.menu__cerrar', m).addEventListener('click', () => abrir(false));
-  $$('a', m).forEach(a => a.addEventListener('click', () => abrir(false)));
+  $$('a', m).forEach(a => a.addEventListener('click', e => {
+    const sec = document.querySelector(a.getAttribute('href')); if (!sec) return abrir(false);
+    e.preventDefault(); abrir(false);
+    requestAnimationFrame(() => { const ancla = sec.querySelector('.kicker, h2') || sec; const top = ancla.getBoundingClientRect().top + scrollY - 110; scrollTo({ top: sec.id === 'inicio' ? 0 : top, behavior: 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); });
+  }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('abierto')) abrir(false); });
 }
 
@@ -309,8 +313,8 @@ async function arrancarKit() {
           <div class="tc__blonda"><img src="${esc(ctx.asset(p.foto))}" width="640" height="640" loading="lazy" decoding="async" alt="${esc(p.nombre)}"></div>
           <h3 class="tc__nom">${esc(p.nombre)}</h3><p class="tc__desc">${esc(p.descripcion)}</p>
           <div class="tc__pie"><span class="tc__precio">${ctx.money(ctx.precio ? ctx.precio(p) : p.precio) || 'A confirmar'} · 48 hs</span><div data-kit-qty="${esc(p.id)}"></div></div>` },
-        'carta-todo': { itemClass: 'fila', template: (p, ctx) => `
-          ${p.foto ? `<img class="fila__mini" src="${esc(mini(ctx.asset(p.foto)))}" width="52" height="52" loading="lazy" decoding="async" alt="">` : ''}
+        'carta-todo': { itemClass: 'fila', filtro: p => !['docena', 'media-docena'].includes(p.id), template: (p, ctx) => `
+          <img class="fila__mini${p.foto ? '' : ' fila__mini--sello'}" src="${p.foto ? esc(mini(ctx.asset(p.foto))) : 'img/sello.svg'}" width="52" height="52" loading="lazy" decoding="async" alt="">
           <div><h3 class="fila__nom">${esc(p.nombre)}</h3><span class="fila__precio fila__precio--m">${ctx.money(ctx.precio ? ctx.precio(p) : p.precio) || 'A confirmar'}</span></div>
           <div class="fila__lado">${ctx.money(ctx.precio ? ctx.precio(p) : p.precio) ? `<span class="fila__precio">${ctx.money(ctx.precio ? ctx.precio(p) : p.precio)}</span>` : ''}<div data-kit-qty="${esc(p.id)}"></div></div>` },
       },

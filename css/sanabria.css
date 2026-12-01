@@ -375,7 +375,7 @@ html.ocultar-pill .kit-demo-pill{opacity:0!important;pointer-events:none;transfo
 .tortas{position:relative;padding:var(--aire) 0;background:var(--blanco);overflow:clip;box-shadow:inset 0 1px 0 #E2D5C2}
 .tortas__cab{display:grid;gap:clamp(22px,3vw,40px);max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 .tortas h2{margin:8px 0 0;font:400 clamp(36px,4.8vw,68px)/1.02 var(--t-titulo);text-wrap:balance;max-width:14ch}
-.pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;align-items:start}
 .pasos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
 .pasos b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--frambuesa);color:var(--frambuesa);font:400 20px var(--t-titulo)}
 .pasos strong{display:block;font:400 21px/1.2 var(--t-titulo);margin:2px 0 2px}
@@ -411,12 +411,12 @@ html.ocultar-pill .kit-demo-pill{opacity:0!important;pointer-events:none;transfo
 .historia>:not(.azulejo){position:relative;z-index:1}
 .historia .azulejo{--tesela:clamp(170px,17vw,250px)}
 .historia .azulejo::after{background:rgba(12,34,42,.42)}
-.historia__foto{margin:0;justify-self:center;width:min(100%,640px)}
+.historia__foto{margin:0;justify-self:center;width:min(100%,500px)}
 .paquete-foto{position:relative;padding:clamp(10px,1.4vw,16px);background:var(--blanco) url(../img/papel.svg) 0 0/180px 112px;transform:rotate(-1.5deg);box-shadow:0 30px 50px -26px rgba(0,0,0,.6)}
-.paquete-foto img{width:100%;height:auto;aspect-ratio:1300/879;object-fit:cover}
+.paquete-foto img{width:100%;height:auto;aspect-ratio:900/608;object-fit:cover}
 .paquete-foto__hilo{position:absolute;background:repeating-linear-gradient(var(--frambuesa) 0 7px,var(--blanco) 7px 11px)}
-.paquete-foto__hilo--v{top:-14px;bottom:-14px;left:78%;width:5px}
-.paquete-foto__hilo--h{left:-14px;right:-14px;top:80%;height:5px;background:repeating-linear-gradient(90deg,var(--frambuesa) 0 7px,var(--blanco) 7px 11px)}
+.paquete-foto__hilo--v{top:-14px;bottom:-14px;left:9%;width:5px}
+.paquete-foto__hilo--h{left:-14px;right:-14px;top:88%;height:5px;background:repeating-linear-gradient(90deg,var(--frambuesa) 0 7px,var(--blanco) 7px 11px)}
 .historia__foto figcaption{margin-top:18px;text-align:center;font:400 13px var(--t-rotulo);letter-spacing:.28em;text-transform:uppercase;color:#E4EEED}
 .historia__txt{max-width:560px;justify-self:center}
 .historia h2{margin:8px 0 0;font:400 clamp(34px,4.2vw,60px)/1.04 var(--t-titulo);text-wrap:balance}
@@ -432,7 +432,8 @@ html.ocultar-pill .kit-demo-pill{opacity:0!important;pointer-events:none;transfo
 /* ---------- la carta (vidriera) ---------- */
 .carta{position:relative;padding:clamp(40px,6vw,90px) var(--pad);overflow:clip}
 .carta>:not(.azulejo){position:relative;z-index:1}
-.carta .azulejo{--tesela:clamp(170px,17vw,250px)}
+.carta .azulejo{background:var(--azulejo-hondo)}
+.carta .azulejo::before,.carta .azulejo::after{display:none}
 .pizarra{position:relative;max-width:1240px;margin:0 auto;padding:clamp(20px,3.6vw,52px);background:var(--papel);border-radius:6px;box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
 .pizarra__cab{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-end;gap:10px 30px;padding-bottom:16px;border-bottom:2px solid var(--choco)}
 .pizarra h2{margin:6px 0 0;font:400 clamp(40px,5vw,72px)/1 var(--t-titulo)}
@@ -513,3 +514,8 @@ html.ocultar-pill .kit-demo-pill{opacity:0!important;pointer-events:none;transfo
 .kit-chip[disabled]{opacity:.62}
 .kit-line .kit-step button{width:44px;height:44px}
 .tc__pie{padding:0 6px}
+main>section{scroll-margin-top:0}
+#docena,#tortas,#historia,#carta,#llegar{scroll-margin-top:-1px}
+#docena .docena__cab,#llegar .llegar__txt,#tortas .tortas__cab,#historia .historia__txt,#carta .pizarra{scroll-margin-top:110px}
+.fila__mini--sello{background:transparent}
+@media (min-width:900px){.pasos li{align-content:start}.pasos strong{min-height:1.2em}}
